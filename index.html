@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyWing — Vuela sin límites</title>
+  <meta name="description" content="SkyWing Airlines — Más de 100 destinos en América y Europa. Reserva tu vuelo con las mejores tarifas." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ 
+  <!-- ================== PROMO BAR ================== -->
+  <div class="promo-bar">
+    <span>✦ Temporada de viajes — <strong>Hasta 40% OFF</strong> en vuelos seleccionados.
+      <a href="#">Reservar ahora →</a>
+    </span>
+    <button class="promo-close" id="promo-close" aria-label="Cerrar">✕</button>
+  </div>
+ 
+  <!-- ================== NAVBAR ================== -->
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+ 
+      <!-- Logo -->
+      <a class="navbar__logo" href="#" aria-label="SkyWing inicio">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 17L12 2L21 17" stroke="#C9972B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 17L12 8L18 17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="logo-wordmark">
+          <span>SkyWing</span>
+          <span>Airlines</span>
+        </div>
+      </a>
+ 
+      <!-- Desktop links -->
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <button class="nav-btn active">Vuelos</button>
+        <button class="nav-btn">Hotel + Vuelo</button>
+        <button class="nav-btn">Gestionar reserva</button>
+        <button class="nav-btn">Check-in</button>
+        <button class="nav-btn">SkyRewards</button>
+        <button class="nav-btn">Más</button>
+      </nav>
+ 
+      <!-- Desktop actions -->
+      <div class="navbar__right">
+        <button class="btn-ghost">ES | COP</button>
+        <button class="btn-ghost">Iniciar sesión</button>
+        <button class="btn-primary">Regístrate</button>
+      </div>
+ 
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+ 
+    </div>
+ 
+    <!-- Mobile nav -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
+      <button class="nav-btn">Vuelos</button>
+      <button class="nav-btn">Hotel + Vuelo</button>
+      <button class="nav-btn">Gestionar reserva</button>
+      <button class="nav-btn">Check-in</button>
+      <button class="nav-btn">SkyRewards</button>
+      <button class="nav-btn">Más</button>
+      <div class="mobile-nav__actions">
+        <button class="btn-ghost">Iniciar sesión</button>
+        <button class="btn-primary">Regístrate</button>
+      </div>
+    </nav>
+  </header>
+ 
+  <!-- ================== HERO ================== -->
+  <section class="hero" aria-label="Buscador de vuelos">
+    <div class="hero__bg">
+      <div class="hero__grid-lines"></div>
+    </div>
+    <div class="container hero__inner">
+ 
+      <span class="hero__eyebrow">✦ Más de 100 destinos</span>
+      <h1 class="hero__title">El mundo te espera,<br><em>vuela sin límites</em></h1>
+      <p class="hero__subtitle">Tarifas excepcionales, comodidad real y el servicio que mereces. Desde Bogotá al mundo.</p>
+ 
+      <!-- Search tabs -->
+      <div class="search-tabs" role="tablist">
+        <button class="s-tab active" role="tab">Solo ida</button>
+        <button class="s-tab" role="tab">Ida y vuelta</button>
+        <button class="s-tab" role="tab">Multidestino</button>
+      </div>
+ 
+      <!-- Search card -->
+      <div class="search-card">
+ 
+        <!-- Trip type radios -->
+        <div class="trip-radios" role="radiogroup" aria-label="Tipo de viaje">
+          <label class="radio-label active">
+            <input type="radio" name="trip" value="one" checked /> Solo ida
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="trip" value="round" /> Ida y vuelta
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="trip" value="multi" /> Multidestino
+          </label>
+        </div>
+ 
+        <!-- Search fields -->
+        <div class="search-fields">
+ 
+          <!-- Origin -->
+          <div class="field">
+            <span class="field__label">Origen</span>
+            <div class="field__box">
+              <span class="field__city-code" id="orig-code">BOG</span>
+              <span class="field__city-name" id="orig-name">Bogotá, Colombia</span>
+            </div>
+          </div>
+ 
+          <!-- Swap -->
+          <div class="swap-col">
+            <button class="swap-btn" id="swap-btn" aria-label="Intercambiar ciudades">⇄</button>
+          </div>
+ 
+          <!-- Destination -->
+          <div class="field">
+            <span class="field__label">Destino</span>
+            <div class="field__box">
+              <span class="field__city-code" id="dest-code">MIA</span>
+              <span class="field__city-name" id="dest-name">Miami, Estados Unidos</span>
+            </div>
+          </div>
+ 
+          <!-- Departure date -->
+          <div class="field">
+            <span class="field__label">Fecha de salida</span>
+            <div class="field__box">
+              <input type="date" id="dep-date" aria-label="Fecha de salida" />
+            </div>
+          </div>
+ 
+          <!-- Return date -->
+          <div class="field" id="ret-field" style="opacity:0.4; pointer-events:none;">
+            <span class="field__label">Fecha de regreso</span>
+            <div class="field__box">
+              <input type="date" id="ret-date" aria-label="Fecha de regreso" />
+            </div>
+          </div>
+ 
+          <!-- Search button -->
+          <button class="btn-search" id="btn-search" aria-label="Buscar vuelos">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="7" cy="7" r="5"/><path d="M12 12l2.5 2.5"/>
+            </svg>
+            Buscar vuelos
+          </button>
+ 
+        </div><!-- /search-fields -->
+ 
+        <!-- Passengers & cabin -->
+        <div class="pax-row">
+          <div class="pax-group">
+            <button class="pax-btn" data-pax="adt" data-delta="-1" disabled aria-label="Menos adultos">−</button>
+            <span class="pax-num" id="pax-adt">1</span>
+            <button class="pax-btn" data-pax="adt" data-delta="1" aria-label="Más adultos">+</button>
+            <span class="pax-type">Adulto(s)</span>
+          </div>
+          <div class="pax-group">
+            <button class="pax-btn" data-pax="chd" data-delta="-1" disabled aria-label="Menos niños">−</button>
+            <span class="pax-num" id="pax-chd">0</span>
+            <button class="pax-btn" data-pax="chd" data-delta="1" aria-label="Más niños">+</button>
+            <span class="pax-type">Niño(s)</span>
+          </div>
+          <div class="pax-group">
+            <button class="pax-btn" data-pax="inf" data-delta="-1" disabled aria-label="Menos infantes">−</button>
+            <span class="pax-num" id="pax-inf">0</span>
+            <button class="pax-btn" data-pax="inf" data-delta="1" aria-label="Más infantes">+</button>
+            <span class="pax-type">Infante(s)</span>
+          </div>
+          <select class="cabin-select" id="cabin-select" aria-label="Clase de cabina">
+            <option value="eco">Clase Económica</option>
+            <option value="biz">Business</option>
+            <option value="first">Primera Clase</option>
+          </select>
+        </div>
+ 
+      </div><!-- /search-card -->
+      <div class="hero__spacer"></div>
+    </div>
+  </section>
+ 
+  <!-- ================== TRUST STRIP ================== -->
+  <div class="trust-strip">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🛡️</div>
+          <div class="trust-text">
+            <strong>Mejor precio garantizado</strong>
+            <span>Tarifa más baja o te devolvemos la diferencia</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔄</div>
+          <div class="trust-text">
+            <strong>Cambio sin costo</strong>
+            <span>Flexibilidad total hasta 24h antes</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">⚡</div>
+          <div class="trust-text">
+            <strong>Check-in digital</strong>
+            <span>Disponible 48h antes de tu vuelo</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🎧</div>
+          <div class="trust-text">
+            <strong>Soporte 24/7</strong>
+            <span>Asistencia en todo momento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ================== DESTINATIONS ================== -->
+  <section class="section" aria-labelledby="dest-title">
+    <div class="container">
+      <div class="section__header">
+        <div>
+          <h2 class="section-title" id="dest-title">Destinos <span>populares</span></h2>
+          <p class="section__subtitle">Haz clic en un destino para seleccionarlo en el buscador</p>
+        </div>
+        <a class="section__link" href="#">Ver todos →</a>
+      </div>
+      <div class="dest-grid">
+ 
+        <article class="dest-card" data-dest-code="MIA" data-dest-name="Miami, Estados Unidos" tabindex="0" aria-label="Miami desde $420 USD">
+          <div class="dest-card__img dest--miami">
+            <span class="dest-card__badge">Oferta</span>
+          </div>
+          <div class="dest-card__body">
+            <div class="dest-card__city">Miami</div>
+            <div class="dest-card__country">Estados Unidos</div>
+            <div class="dest-card__price">desde $420 <sub>USD</sub></div>
+          </div>
+        </article>
+ 
+        <article class="dest-card" data-dest-code="MAD" data-dest-name="Madrid, España" tabindex="0" aria-label="Madrid desde $680 USD">
+          <div class="dest-card__img dest--madrid">
+            <span class="dest-card__badge">Directo</span>
+          </div>
+          <div class="dest-card__body">
+            <div class="dest-card__city">Madrid</div>
+            <div class="dest-card__country">España</div>
+            <div class="dest-card__price">desde $680 <sub>USD</sub></div>
+          </div>
+        </article>
+ 
+        <article class="dest-card" data-dest-code="LIM" data-dest-name="Lima, Perú" tabindex="0" aria-label="Lima desde $210 USD">
+          <div class="dest-card__img dest--lima"></div>
+          <div class="dest-card__body">
+            <div class="dest-card__city">Lima</div>
+            <div class="dest-card__country">Perú</div>
+            <div class="dest-card__price">desde $210 <sub>USD</sub></div>
+          </div>
+        </article>
+ 
+        <article class="dest-card" data-dest-code="JFK" data-dest-name="Nueva York, EE.UU." tabindex="0" aria-label="Nueva York desde $510 USD">
+          <div class="dest-card__img dest--nyc">
+            <span class="dest-card__badge">+Millas</span>
+          </div>
+          <div class="dest-card__body">
+            <div class="dest-card__city">Nueva York</div>
+            <div class="dest-card__country">Estados Unidos</div>
+            <div class="dest-card__price">desde $510 <sub>USD</sub></div>
+          </div>
+        </article>
+ 
+        <article class="dest-card" data-dest-code="CUN" data-dest-name="Cancún, México" tabindex="0" aria-label="Cancún desde $350 USD">
+          <div class="dest-card__img dest--cancun">
+            <span class="dest-card__badge">Oferta</span>
+          </div>
+          <div class="dest-card__body">
+            <div class="dest-card__city">Cancún</div>
+            <div class="dest-card__country">México</div>
+            <div class="dest-card__price">desde $350 <sub>USD</sub></div>
+          </div>
+        </article>
+ 
+        <article class="dest-card" data-dest-code="LHR" data-dest-name="Londres, Reino Unido" tabindex="0" aria-label="Londres desde $720 USD">
+          <div class="dest-card__img dest--london"></div>
+          <div class="dest-card__body">
+            <div class="dest-card__city">Londres</div>
+            <div class="dest-card__country">Reino Unido</div>
+            <div class="dest-card__price">desde $720 <sub>USD</sub></div>
+          </div>
+        </article>
+ 
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ================== SERVICES ================== -->
+  <section class="section section--alt" aria-labelledby="srv-title">
+    <div class="container">
+      <div class="section__header">
+        <div>
+          <h2 class="section-title" id="srv-title">Servicios a bordo <span>y en tierra</span></h2>
+        </div>
+        <a class="section__link" href="#">Ver todos →</a>
+      </div>
+      <div class="services-grid">
+        <div class="srv-card">
+          <div class="srv-card__icon">🧳</div>
+          <div class="srv-card__name">Equipaje</div>
+          <div class="srv-card__desc">Añade maletas adicionales antes de tu vuelo</div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-card__icon">💺</div>
+          <div class="srv-card__name">Selección de asiento</div>
+          <div class="srv-card__desc">Elige tu lugar favorito con anticipación</div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-card__icon">🍽️</div>
+          <div class="srv-card__name">Comidas especiales</div>
+          <div class="srv-card__desc">Vegetariana, kosher, sin gluten y más</div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-card__icon">♿</div>
+          <div class="srv-card__name">Asistencia especial</div>
+          <div class="srv-card__desc">Servicio personalizado para tus necesidades</div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-card__icon">🐾</div>
+          <div class="srv-card__name">Mascotas</div>
+          <div class="srv-card__desc">Viaja con tu compañero en cabina o bodega</div>
+        </div>
+        <div class="srv-card">
+          <div class="srv-card__icon">🌐</div>
+          <div class="srv-card__name">WiFi Premium</div>
+          <div class="srv-card__desc">Conéctate a alta velocidad durante el vuelo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ================== SKYREWARDS ================== -->
+  <section class="section" aria-labelledby="rewards-title">
+    <div class="container">
+      <div class="skyrewards">
+        <div>
+          <span class="skyrewards__tag">✦ SkyRewards</span>
+          <h2 class="skyrewards__title" id="rewards-title">
+            Cada vuelo,<br>una <em>recompensa</em>
+          </h2>
+          <p class="skyrewards__desc">
+            Acumula puntos SkyRewards con cada vuelo, hotel y compra en nuestros partners. Canjéalos por tiquetes, upgrades a Business, acceso a salas VIP y experiencias exclusivas.
+          </p>
+        </div>
+        <div class="skyrewards__actions">
+          <button class="btn-gold">Unirme gratis</button>
+          <button class="btn-outline-white">Ver beneficios</button>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ================== OFFERS ================== -->
+  <section class="section section--alt" aria-labelledby="offers-title">
+    <div class="container">
+      <div class="section__header">
+        <div>
+          <h2 class="section-title" id="offers-title">Ofertas <span>especiales</span></h2>
+        </div>
+        <a class="section__link" href="#">Ver todas →</a>
+      </div>
+      <div class="offers-grid">
+        <article class="offer-card">
+          <div class="offer-card__img offer--europe">✈️</div>
+          <div class="offer-card__body">
+            <span class="offer-card__tag">Flash 48h</span>
+            <h3 class="offer-card__title">Europa desde $599 USD</h3>
+            <p class="offer-card__desc">Madrid, Barcelona, Lisboa y más destinos europeos con tarifas especiales por tiempo limitado.</p>
+            <span class="offer-card__cta">Ver oferta →</span>
+          </div>
+        </article>
+        <article class="offer-card">
+          <div class="offer-card__img offer--beach">🌴</div>
+          <div class="offer-card__body">
+            <span class="offer-card__tag">Caribe</span>
+            <h3 class="offer-card__title">Paquetes todo incluido desde $299</h3>
+            <p class="offer-card__desc">Cancún, Punta Cana y San Andrés con hotel y vuelo. Salidas todos los fines de semana.</p>
+            <span class="offer-card__cta">Ver oferta →</span>
+          </div>
+        </article>
+        <article class="offer-card">
+          <div class="offer-card__img offer--rewards">⭐</div>
+          <div class="offer-card__body">
+            <span class="offer-card__tag">2× Puntos</span>
+            <h3 class="offer-card__title">Doble acumulación este mes</h3>
+            <p class="offer-card__desc">Gana el doble de puntos SkyRewards en vuelos seleccionados durante marzo 2026.</p>
+            <span class="offer-card__cta">Activar oferta →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ================== FOOTER ================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__grid">
+ 
+        <!-- Brand -->
+        <div class="footer__brand">
+          <span class="footer__brand-name">SkyWing</span>
+          <span class="footer__brand-tagline">Airlines</span>
+          <p class="footer__brand-desc">
+            Conectamos América Latina y el mundo con más de 100 destinos. Vuela con la aerolínea que te lleva más lejos.
+          </p>
+          <div class="social-links">
+            <button class="social-btn" aria-label="Facebook">f</button>
+            <button class="social-btn" aria-label="Instagram">ig</button>
+            <button class="social-btn" aria-label="Twitter">tw</button>
+            <button class="social-btn" aria-label="LinkedIn">in</button>
+            <button class="social-btn" aria-label="YouTube">yt</button>
+          </div>
+        </div>
+ 
+        <div class="footer__col">
+          <h5>Volar</h5>
+          <a href="#">Reservar vuelo</a>
+          <a href="#">Estado del vuelo</a>
+          <a href="#">Check-in en línea</a>
+          <a href="#">Destinos</a>
+          <a href="#">Tarifas y equipaje</a>
+          <a href="#">Mapa de rutas</a>
+        </div>
+ 
+        <div class="footer__col">
+          <h5>SkyRewards</h5>
+          <a href="#">Acumular puntos</a>
+          <a href="#">Canjear puntos</a>
+          <a href="#">Partners</a>
+          <a href="#">Beneficios elite</a>
+          <a href="#">Tarjeta SkyWing</a>
+          <a href="#">Historial</a>
+        </div>
+ 
+        <div class="footer__col">
+          <h5>Ayuda</h5>
+          <a href="#">Centro de ayuda</a>
+          <a href="#">Gestionar reserva</a>
+          <a href="#">Política de equipaje</a>
+          <a href="#">Pasajeros especiales</a>
+          <a href="#">Reembolsos</a>
+          <a href="#">Contacto</a>
+        </div>
+ 
+        <div class="footer__col">
+          <h5>SkyWing</h5>
+          <a href="#">Sobre nosotros</a>
+          <a href="#">Sala de prensa</a>
+          <a href="#">Sostenibilidad</a>
+          <a href="#">Trabaja con nosotros</a>
+          <a href="#">Inversores</a>
+          <a href="#">Accesibilidad</a>
+        </div>
+ 
+      </div><!-- /footer__grid -->
+ 
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 SkyWing Airlines S.A. Todos los derechos reservados.</p>
+        <div class="footer__legal">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Cookies</a>
+          <a href="#">Mapa del sitio</a>
+        </div>
+      </div>
+ 
+    </div>
+  </footer>
+ 
+  <!-- JS -->
+  <script src="script.js"></script>
+ 
+</body>
+</html>
